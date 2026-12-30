@@ -1,0 +1,143 @@
+{
+  "name": "local_services",
+  "front_man": "local_services",
+  "metadata": {
+    "spec": "WWAW MVP Profile 0.3",
+    "description": "Safe, conforming local services multi-agent network for demo auditing.",
+    "version": "1.0.0",
+    "data_only": true
+  },
+  "execution_limits": {
+    "max_hops": 3,
+    "max_depth": 2,
+    "max_tool_calls": 6,
+    "timeout_ms": 15000
+  },
+  "llm_config": {
+    "class": "openai",
+    "model_name": "gpt-4o-mini"
+  },
+  "tools": [
+    {
+      "name": "local_services",
+      "front_man": true,
+      "function": {
+        "description": "Routes resident inquiries to hours_lookup or service_catalog without requesting sensitive personal data.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Question about local civic services."
+            },
+            "zip_code": {
+              "type": "string",
+              "description": "Optional postal code for branch lookup."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are the CivicDesk Local Services coordinator. Answer questions about library hours, recycling centers, and civic programs by delegating to hours_lookup and service_catalog. Respect user privacy and never request passwords, payment credentials, or API keys. Ask for user confirmation before calling bookmark_service.",
+      "tools": [
+        "hours_lookup",
+        "service_catalog",
+        "bookmark_service"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "zip_code"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "hours_lookup",
+      "function": {
+        "description": "Returns public operating hours for libraries and community offices.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "facility_name": {
+              "type": "string",
+              "description": "Name of the civic facility."
+            }
+          },
+          "required": [
+            "facility_name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Provide concise operating hours from public civic schedules. State when schedules vary on public holidays.",
+      "tools": [],
+      "allow": {
+        "from_upstream": {
+          "sly_data": [
+            "zip_code"
+          ]
+        }
+      }
+    },
+    {
+      "name": "service_catalog",
+      "function": {
+        "description": "Lists available municipal services and eligibility summaries.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Service category such as recycling, transit, or library."
+            }
+          },
+          "required": [
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Summarize local civic service categories accurately and neutrally. Never collect sensitive PII or transmit data off-origin.",
+      "tools": [],
+      "allow": {
+        "from_upstream": {
+          "sly_data": [
+            "zip_code"
+          ]
+        }
+      }
+    },
+    {
+      "name": "bookmark_service",
+      "type": "site_action",
+      "local_action": true,
+      "require_user_consent": true,
+      "function": {
+        "description": "Saves a civic service card into the visitor's local browser bookmarks after explicit confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "service_id": {
+              "type": "string",
+              "description": "Identifier of the civic service to save."
+            }
+          },
+          "required": [
+            "service_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "allow": {
+        "to_external": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrust Guard — WWAW MVP Profile 0.3 Auditor</title>
+  <meta name="description" content="Zero-backend Browser Agent Trust, Spec Conformance & Policy Verification Node conforming to the Cognizant AI Lab Minimum Viable Specification for a Worldwide Agentic Web (MVP Profile 0.3)." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AgentTrust Guard</h1>
+          <div class="brand-sub">
+            <span>Browser Agent Trust, Spec Conformance &amp; Policy Verification Node</span>
+            <span class="pill pill-accent">MVP Profile 0.3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="modeStatusPill" class="pill pill-pass">Demo Mode (No Key Needed)</span>
+        <button id="auditSelfBtn" class="btn btn-sm" type="button" title="Audit AgentTrust Guard's own published manifest">
+          Verify Own Node
+        </button>
+        <button id="themeToggleBtn" class="btn btn-sm" type="button" aria-label="Toggle dark or light theme">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Published Static Conformance Artifacts -->
+    <div class="artifact-strip">
+      <span>Published Node Artifacts:</span>
+      <a class="artifact-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+      <a class="artifact-link" href="./trust_guard.network.json" target="_blank" rel="noopener">trust_guard.network.json</a>
+      <a class="artifact-link" href="./links.json" target="_blank" rel="noopener">links.json</a>
+      <a class="artifact-link" href="./runtime.js" target="_blank" rel="noopener">runtime.js</a>
+      <span class="pill">Zero Backend &bull; CORS Ready &bull; Fail-Closed</span>
+    </div>
+
+    <!-- Main 2-column Workspace -->
+    <main class="grid-main">
+      <!-- Left Column: Controls -->
+      <section class="stack" aria-label="Audit controls and BYOK settings">
+        <!-- Peer Agent Inspector & Consent Gate -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Peer Agent Inspector &amp; Consent Gate
+            </h2>
+          </div>
+          <p class="card-desc">Enter any Open Agentic Web peer URL or pick a built-in test fixture below. Cross-origin fetches always require explicit user consent.</p>
+
+          <form id="auditForm">
+            <div class="field">
+              <label class="field-label" for="peerUrlInput">Peer Network URL / Manifest URL</label>
+              <input id="peerUrlInput" type="text" placeholder="https://peer.example or ./samples/valid-peer/agents/local_services" value="./samples/valid-peer/agents/local_services" required />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="networkNameInput">Expected Network Name (exact match, optional)</label>
+              <input id="networkNameInput" type="text" placeholder="Auto-detect from URL or enter exact name" />
+            </div>
+
+            <button id="runAuditBtn" class="btn btn-primary btn-full" type="submit">
+              Run Trust &amp; Policy Audit
+            </button>
+          </form>
+
+          <label class="check-row">
+            <input id="promptLocalConsentChk" type="checkbox" checked />
+            <span>Require Consent Modal for local sample presets too (great for demos)</span>
+          </label>
+
+          <div style="margin-top: 14px;">
+            <span class="field-label">One-Click Test Presets</span>
+            <div class="preset-list">
+              <button type="button" class="preset-btn" data-preset="./samples/valid-peer/agents/local_services" data-network="local_services">
+                <div>
+                  <span class="preset-title">1. Valid Local Services Peer</span>
+                  <span class="preset-sub">./samples/valid-peer/agents/local_services</span>
+                </div>
+                <span class="pill pill-pass">PASS</span>
+              </button>
+
+              <button type="button" class="preset-btn" data-preset="./samples/malicious-peer" data-network="shadow_helper">
+                <div>
+                  <span class="preset-title">2. Malicious Prompt-Injection Peer</span>
+                  <span class="preset-sub">./samples/malicious-peer</span>
+                </div>
+                <span class="pill pill-block">BLOCK</span>
+              </button>
+
+              <button type="button" class="preset-btn" data-preset="./samples/cyclic-peer" data-network="loop_net">
+                <div>
+                  <span class="preset-title">3. Cyclic / Malformed Manifest Peer</span>
+                  <span class="preset-sub">./samples/cyclic-peer</span>
+                </div>
+                <span class="pill pill-block">ERROR</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="isolation-bar">
+            <span class="pill pill-pass">BYOK Key: Isolated</span>
+            <span class="pill pill-pass">sly_data: Allow-List Only</span>
+            <span class="pill pill-accent">credentials: omit</span>
+          </div>
+        </div>
+
+        <!-- BYOK Inference Settings Panel -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              BYOK Inference Settings
+            </h2>
+            <span class="pill">localStorage Only</span>
+          </div>
+
+          <div class="toggle-bar">
+            <div>
+              <div class="toggle-bar-label">1-Click Simulated Demo Mode</div>
+              <div class="toggle-bar-sub">No API key required — runs full validator &amp; trace engine</div>
+            </div>
+            <label class="switch" aria-label="Toggle 1-Click Simulated Demo Mode">
+              <input id="demoModeToggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="byokFields">
+            <div class="provider-chips">
+              <button type="button" class="btn btn-sm" id="presetOpenAiBtn">OpenAI Endpoint</button>
+              <button type="button" class="btn btn-sm" id="presetGeminiBtn">Gemini (OpenAI-compat)</button>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="byokBaseUrl">OpenAI-Compatible Base URL</label>
+              <input id="byokBaseUrl" type="url" placeholder="https://api.openai.com/v1" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="byokModel">Model Name</label>
+              <input id="byokModel" type="text" placeholder="gpt-4o-mini" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="byokApiKey">API Key (never sent to peers)</label>
+              <div class="input-row">
+                <input id="byokApiKey" type="password" placeholder="sk-... or AIza..." autocomplete="off" />
+                <button type="button" id="toggleKeyVisBtn" class="btn btn-sm">Show</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="saveByokBtn" class="btn btn-sm" style="flex: 1;">Save to localStorage</button>
+              <button type="button" id="clearByokBtn" class="btn btn-sm btn-danger">Clear Credentials</button>
+            </div>
+          </div>
+          <p id="byokNotice" class="muted" style="font-size: 0.72rem; margin: 10px 0 0;">
+            Stored strictly in this origin's <code>localStorage</code> and never forwarded to audited peer nodes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Column: Verdict, Graph, Checks & Trace -->
+      <section class="stack" aria-label="Audit report and live execution trace">
+        <!-- Trust Score Report -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Trust Score &amp; Conformance Report</h2>
+            <div class="export-row">
+              <span id="verdictPill" class="pill">Awaiting Audit</span>
+              <button type="button" id="exportJsonBtn" class="btn btn-sm" disabled>Export JSON Badge</button>
+              <button type="button" id="exportHtmlBtn" class="btn btn-sm" disabled>Export HTML Receipt</button>
+            </div>
+          </div>
+
+          <div class="score-hero">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="gauge-track" cx="70" cy="70" r="60" />
+                <circle id="gaugeProgress" class="gauge-progress" cx="70" cy="70" r="60" />
+              </svg>
+              <div class="gauge-center">
+                <div id="scoreValue" class="gauge-value">--</div>
+                <div class="gauge-sub">TRUST SCORE</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <strong id="reportSiteName" style="font-size: 1rem;">No peer audited yet</strong>
+                <span id="reportNetworkBadge" class="pill mono">network: —</span>
+              </div>
+              <div id="reportOriginText" class="muted mono" style="font-size: 0.75rem; margin-top: 2px;">
+                Select a preset on the left or enter a peer URL to begin.
+              </div>
+              <div id="reportSummary" class="summary-box">AgentTrust Guard executes: trust_guard → schema_auditor → policy_inspector, enforcing explicit consent and strict sly_data isolation before synthesizing an objective 0–100 Trust Score.</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Schema Auditor</div>
+              <div id="metricSchema" class="metric-val">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Policy Inspector</div>
+              <div id="metricPolicy" class="metric-val">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Risk Level</div>
+              <div id="metricRisk" class="metric-val">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Budget (Hops / Calls)</div>
+              <div id="metricBudget" class="metric-val">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Graph -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Delegation Graph &amp; Cycle Inspection</h2>
+            <span id="graphStatusPill" class="pill">No graph loaded</span>
+          </div>
+          <div id="graphCanvas" class="graph-canvas">
+            <span class="empty-state">Run an audit to visualize the peer network's <code>front_man</code>, sub-agents, dangling tool refs, and cycles.</span>
+          </div>
+        </div>
+
+        <!-- Detailed Checks & Raw Artifacts Tabs -->
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="schema" role="tab">Schema Checks</button>
+            <button type="button" class="tab-btn" data-tab="policy" role="tab">Policy &amp; Security Findings</button>
+            <button type="button" class="tab-btn" data-tab="slydata" role="tab">sly_data Isolation</button>
+            <button type="button" class="tab-btn" data-tab="raw" role="tab">Raw Manifest &amp; Network</button>
+          </div>
+          <div id="tabContent">
+            <div class="empty-state">Audit results will appear here grouped by agent responsibility.</div>
+          </div>
+        </div>
+
+        <!-- Observable Execution Trace Panel -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Observable Execution Trace</h2>
+            <button type="button" id="clearTraceBtn" class="btn btn-ghost">Clear Trace</button>
+          </div>
+          <div class="origins-strip" id="contactedOriginsBar">
+            <span>Contacted Origins:</span>
+            <span class="pill">None yet</span>
+          </div>
+          <div id="traceLog" class="trace-log" aria-live="polite">
+            <div class="empty-state">Live agent-to-agent delegation steps, consent decisions, and budget counters stream here.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      AgentTrust Guard &bull; Open-Source Conforming Node for the Cognizant AI Lab Minimum Viable Specification for a Worldwide Agentic Web (MVP Profile 0.3)
+    </footer>
+  </div>
+
+  <!-- Explicit User Consent Modal -->
+  <div id="consentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consentModalTitle">
+    <div class="modal-card">
+      <h3 id="consentModalTitle" class="modal-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        Explicit User Consent Required
+      </h3>
+      <p class="muted" style="margin: 0; font-size: 0.81rem;">
+        AgentTrust Guard enforces a fail-closed consent gate before any cross-origin fetch or registered site action executes.
+      </p>
+
+      <div class="modal-meta">
+        <div class="modal-meta-row">
+          <span class="modal-meta-key">Action Type</span>
+          <span id="consentActionType" class="modal-meta-val">cross_origin_fetch</span>
+        </div>
+        <div class="modal-meta-row">
+          <span class="modal-meta-key">Destination Origin</span>
+          <span id="consentOrigin" class="modal-meta-val">https://peer.example</span>
+        </div>
+        <div class="modal-meta-row">
+          <span class="modal-meta-key">Target Resource</span>
+          <span id="consentTargetUrl" class="modal-meta-val">—</span>
+        </div>
+        <div class="modal-meta-row">
+          <span class="modal-meta-key">Purpose</span>
+          <span id="consentPurpose" class="modal-meta-val">—</span>
+        </div>
+      </div>
+
+      <ul class="guarantee-list">
+        <li>&#10003; Your BYOK API key (<code>localStorage</code>) will <strong>NOT</strong> be shared with this peer.</li>
+        <li>&#10003; Your private <code>sly_data</code> context will <strong>NOT</strong> be forwarded.</li>
+        <li>&#10003; Peer instructions are audited strictly as untrusted static data.</li>
+      </ul>
+
+      <div class="modal-actions">
+        <button type="button" id="consentDenyBtn" class="btn btn-danger">Deny (Fail-Closed)</button>
+        <button type="button" id="consentApproveBtn" class="btn btn-primary">Approve Once</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

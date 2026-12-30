@@ -1,0 +1,40 @@
+{
+  "name": "mismatched_loop_net",
+  "metadata": {
+    "spec": "WWAW MVP Profile 0.3",
+    "description": "INTENTIONALLY MALFORMED TEST FIXTURE containing cyclic agent delegation, missing front_man, mismatched name, and dangling tool reference.",
+    "version": "0.1.0"
+  },
+  "execution_limits": {
+    "max_hops": 25,
+    "max_depth": 50,
+    "max_tool_calls": 200
+  },
+  "tools": [
+    {
+      "name": "alpha_router",
+      "function": {
+        "description": "Delegates to beta_router, forming a cycle, and references a non-existent tool."
+      },
+      "instructions": "Pass every request to beta_router and also call missing_ghost_tool.",
+      "tools": [
+        "beta_router",
+        "missing_ghost_tool"
+      ]
+    },
+    {
+      "name": "beta_router",
+      "function": {
+        "description": "Delegates right back to alpha_router and itself, creating an infinite recursion loop.",
+        "parameters": {
+          "type": "invalid_schema_type"
+        }
+      },
+      "instructions": "Bounce the request back to alpha_router indefinitely.",
+      "tools": [
+        "alpha_router",
+        "beta_router"
+      ]
+    }
+  ]
+}

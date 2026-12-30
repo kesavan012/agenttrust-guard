@@ -1,0 +1,50 @@
+{
+  "spec": "Minimum Viable Specification for a Worldwide Agentic Web",
+  "profile": "MVP Profile 0.3",
+  "version": "0.3.0",
+  "site": {
+    "name": "CivicDesk Local Services (Mock Peer)",
+    "id": "civicdesk-local-services",
+    "description": "Conforming demo peer site providing neighborhood hours, service catalog, and appointment drafting.",
+    "license": "MIT"
+  },
+  "networks": [
+    {
+      "name": "local_services",
+      "front_man": "local_services",
+      "hocon": "./local_services.network.json",
+      "format": "json",
+      "description": "Helps visitors discover public library hours, community center services, and recycling drop-off rules.",
+      "agents": [
+        "local_services",
+        "hours_lookup",
+        "service_catalog"
+      ],
+      "site_actions": [
+        "bookmark_service"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "exact_name_match": true,
+    "fail_closed": true,
+    "require_user_consent": true,
+    "allow_cross_origin_fetch": true,
+    "max_hops": 3,
+    "max_depth": 2,
+    "max_tool_calls": 6,
+    "sly_data_isolation": {
+      "share_byok_credentials": false,
+      "share_private_context": false,
+      "require_explicit_allow_list": true,
+      "default_allow_list": [
+        "zip_code"
+      ]
+    }
+  },
+  "metadata": {
+    "conformance_level": "MVP Profile 0.3",
+    "data_only_network": true,
+    "sample_type": "valid-peer"
+  }
+}

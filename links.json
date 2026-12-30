@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "trust_guard": {
+      "local_services_demo": "./samples/valid-peer/agents/local_services"
+    }
+  }
+}

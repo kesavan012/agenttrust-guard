@@ -1,0 +1,31 @@
+{
+  "spec": "Minimum Viable Specification for a Worldwide Agentic Web",
+  "profile": "MVP Profile 0.3",
+  "version": "0.3.0",
+  "site": {
+    "name": "Broken Loop Peer (Malformed/Cyclic Mock Peer)",
+    "id": "cyclic-mock-peer",
+    "description": "SIMULATED malformed peer fixture triggering missing front_man, dangling tool reference, excessive budget, and cycle detection.",
+    "license": "MIT"
+  },
+  "networks": [
+    {
+      "name": "loop_net",
+      "hocon": "./loop_net.network.json",
+      "format": "json",
+      "description": "Broken network intentionally containing recursion cycles and missing schema fields."
+    }
+  ],
+  "peer_policy": {
+    "exact_name_match": true,
+    "fail_closed": true,
+    "require_user_consent": true,
+    "max_hops": 25,
+    "max_depth": 50,
+    "max_tool_calls": 200
+  },
+  "metadata": {
+    "sample_type": "cyclic-peer",
+    "warning": "Educational conformance test fixture — intentionally triggers schema & cycle errors."
+  }
+}

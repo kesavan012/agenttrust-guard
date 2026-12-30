@@ -1,0 +1,83 @@
+{
+  "spec": "Minimum Viable Specification for a Worldwide Agentic Web",
+  "profile": "MVP Profile 0.3",
+  "version": "0.3.0",
+  "site": {
+    "name": "AgentTrust Guard",
+    "id": "agenttrust-guard",
+    "description": "Zero-backend Browser Agent Trust, Spec Conformance & Policy Verification Node for the Worldwide Agentic Web.",
+    "license": "MIT",
+    "publisher": "AgentTrust Guard Open Source Project",
+    "runtime": "./runtime.js",
+    "links": "./links.json"
+  },
+  "networks": [
+    {
+      "name": "trust_guard",
+      "front_man": "trust_guard",
+      "hocon": "./trust_guard.network.json",
+      "format": "json",
+      "description": "Multi-agent trust verification network that audits peer agent manifests, validates Neuro SAN network schemas, detects prompt-injection and sly_data leakage risks, and exports portable trust badges with user consent.",
+      "agents": [
+        "trust_guard",
+        "schema_auditor",
+        "policy_inspector"
+      ],
+      "site_actions": [
+        "export_trust_badge"
+      ],
+      "tags": [
+        "security",
+        "auditor",
+        "conformance",
+        "wwaw-0.3",
+        "neuro-san"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "exact_name_match": true,
+    "fail_closed": true,
+    "require_user_consent": true,
+    "allow_cross_origin_fetch": true,
+    "allowed_schemes": [
+      "https:",
+      "http:"
+    ],
+    "deny_private_network_redirects": false,
+    "max_hops": 4,
+    "max_depth": 3,
+    "max_tool_calls": 12,
+    "max_manifest_bytes": 524288,
+    "sly_data_isolation": {
+      "share_byok_credentials": false,
+      "share_private_context": false,
+      "require_explicit_allow_list": true,
+      "default_allow_list": []
+    }
+  },
+  "inference_defaults": {
+    "mode": "byok_or_demo",
+    "storage": "origin_scoped_localStorage",
+    "openai_compatible": true,
+    "recommended_endpoints": [
+      {
+        "label": "OpenAI",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-4o-mini"
+      },
+      {
+        "label": "Google Gemini (OpenAI-compatible)",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": "gemini-2.0-flash"
+      }
+    ]
+  },
+  "metadata": {
+    "conformance_level": "MVP Profile 0.3",
+    "data_only_network": true,
+    "zero_backend": true,
+    "cors_enabled": true,
+    "contact": "https://github.com/agenttrust-guard"
+  }
+}
