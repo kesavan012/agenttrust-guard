@@ -1,5 +1,8 @@
 # AgentTrust Guard
 
+**Live App:** https://agenttrust-guard.vercel.app/  
+**Demo Video:** https://youtu.be/ySo_Mvl5rtw
+
 **Zero-backend Browser Agent Trust, Spec Conformance & Policy Verification Node** conforming to the **Cognizant AI Lab Minimum Viable Specification for a Worldwide Agentic Web (MVP Profile 0.3)**.
 
 AgentTrust Guard serves two roles directly from static hosting (GitHub Pages, Vercel, or `npx serve .`):
